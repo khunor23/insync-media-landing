@@ -39,6 +39,12 @@ body[data-theme="black"] {
 }
 html {
   scroll-behavior: smooth;
+  background: var(--surface-deep);
+  overscroll-behavior: none;
+}
+html,
+body {
+  min-height: 100%;
 }
 body {
   font-family: var(--font-body);
@@ -46,6 +52,7 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
 }
 
 /* Type primitives */
@@ -1113,6 +1120,12 @@ body[data-theme="black"] .nav-root.scrolled {
   .show-mobile {
     display: none !important;
   }
+}
+
+/* Coming Soon page — viewport height with mobile-safe fallback */
+.cs-main {
+  min-height: 100vh; /* fallback */
+  min-height: 100dvh; /* dynamic viewport — accounts for mobile URL bar */
 }
 
 /* Coming Soon page — mobile responsive overrides */

@@ -67,7 +67,7 @@ export default function ComingSoonPage() {
   const t = CONTENT[lang];
 
   return (
-    <main style={styles.main}>
+    <main className="cs-main" style={styles.main}>
       <PlasmaBackground palette={0} intensity={0.6} speed={0.35} />
       <div className="hero-overlay" aria-hidden></div>
 
@@ -214,7 +214,6 @@ export default function ComingSoonPage() {
 
 const styles: Record<string, CSSProperties> = {
   main: {
-    minHeight: "100vh",
     position: "relative",
     overflow: "hidden",
     background: "var(--gradient-hero)",
