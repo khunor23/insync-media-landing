@@ -71,12 +71,13 @@ export default function ComingSoonPage() {
       <PlasmaBackground palette={0} intensity={0.6} speed={0.35} />
       <div className="hero-overlay" aria-hidden></div>
 
-      <div style={styles.topBar}>
+      <div className="cs-top-bar" style={styles.topBar}>
         <Image
           src="/insync-media-white-trimmed.png"
           alt="INSYNC MEDIA"
           width={130}
           height={26}
+          className="cs-logo"
           style={{ height: 26, width: "auto" }}
           priority
         />
@@ -85,6 +86,7 @@ export default function ComingSoonPage() {
             <button
               key={l}
               onClick={() => setLang(l)}
+              className="cs-lang-btn"
               style={{
                 ...styles.langBtn,
                 ...(lang === l ? styles.langBtnActive : null),
@@ -97,14 +99,14 @@ export default function ComingSoonPage() {
         </div>
       </div>
 
-      <div style={styles.heroWrap}>
+      <div className="cs-hero-wrap" style={styles.heroWrap}>
         <div style={styles.heroInner}>
-          <div className="eyebrow center">
+          <div className="eyebrow center cs-eyebrow">
             <span className="dash"></span>
             <span className="label">{t.eyebrow}</span>
           </div>
 
-          <h1 className="pb" style={styles.headline}>
+          <h1 className="pb cs-headline" style={styles.headline}>
             {t.headlinePre}
             <br />
             <span style={{ color: "var(--brand-accent)" }}>
@@ -114,9 +116,11 @@ export default function ComingSoonPage() {
             {t.headlinePost}
           </h1>
 
-          <p style={styles.lede}>{t.lede}</p>
+          <p className="cs-lede" style={styles.lede}>
+            {t.lede}
+          </p>
 
-          <div style={styles.ctas}>
+          <div className="cs-ctas" style={styles.ctas}>
             <a href="mailto:info@insyncmedia.eu" className="btn btn-primary">
               {t.ctaPrimary} →
             </a>
@@ -125,7 +129,7 @@ export default function ComingSoonPage() {
             </a>
           </div>
 
-          <div style={styles.liveRow}>
+          <div className="cs-live-row" style={styles.liveRow}>
             <div className="live-counter">
               <span className="pulse"></span>
               <span
@@ -137,7 +141,7 @@ export default function ComingSoonPage() {
             </div>
           </div>
 
-          <div style={styles.metaRow}>
+          <div className="cs-meta-row" style={styles.metaRow}>
             <div>
               <div
                 className="mono"
@@ -190,7 +194,7 @@ export default function ComingSoonPage() {
         </div>
       </div>
 
-      <div style={styles.footer}>
+      <div className="cs-footer" style={styles.footer}>
         <span
           className="mono"
           style={{ fontSize: 10, color: "var(--text-tertiary)" }}

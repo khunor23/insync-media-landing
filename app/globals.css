@@ -1114,3 +1114,68 @@ body[data-theme="black"] .nav-root.scrolled {
     display: none !important;
   }
 }
+
+/* Coming Soon page — mobile responsive overrides */
+@media (max-width: 640px) {
+  .cs-top-bar {
+    padding: 18px 18px !important;
+  }
+  .cs-logo {
+    height: 22px !important;
+  }
+  .cs-lang-btn {
+    padding: 6px 10px !important;
+    font-size: 10px !important;
+    letter-spacing: 1.5px !important;
+  }
+  .cs-hero-wrap {
+    padding: 20px 18px !important;
+  }
+  .cs-eyebrow .label {
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+  }
+  .cs-headline {
+    font-size: clamp(32px, 9vw, 52px) !important;
+    margin-bottom: 22px !important;
+  }
+  .cs-lede {
+    font-size: 16px !important;
+    margin-bottom: 28px !important;
+  }
+  .cs-ctas {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .cs-ctas .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .cs-live-row {
+    margin-bottom: 36px !important;
+  }
+  .cs-meta-row {
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding-top: 24px !important;
+    align-items: center !important;
+  }
+  .cs-meta-row > div {
+    text-align: center !important;
+  }
+  .cs-footer {
+    padding: 18px !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .cs-lang-btn {
+    padding: 5px 8px !important;
+  }
+  .cs-headline {
+    font-size: clamp(28px, 9vw, 42px) !important;
+  }
+}
