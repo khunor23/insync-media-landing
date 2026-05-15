@@ -1,0 +1,336 @@
+/* ==========================================================================
+   INSYNC MEDIA — colors_and_type.css
+   The complete CSS baseline. Drop into the <head> of any project.
+   All three brand fonts are self-hosted from /fonts/. No Google Fonts needed.
+   ========================================================================== */
+
+/* ----- POPPINS (self-hosted, brand-supplied) ----- */
+/* Headlines use Black 900 ONLY. Other weights are available for non-heading use. */
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Black.ttf') format('truetype');
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+/* ----- JETBRAINS MONO (self-hosted, brand-supplied) ----- */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/JetBrainsMono-Medium.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/JetBrainsMono-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ----- INTER (self-hosted, brand-supplied) ----- */
+/* 24pt optical size = best general body weight for 14–22px sizes */
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_24pt-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_24pt-Italic.ttf') format('truetype');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_24pt-Medium.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_24pt-SemiBold.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_24pt-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_24pt-ExtraBold.ttf') format('truetype');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_24pt-Black.ttf') format('truetype');
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* ----- SURFACE COLORS ----- */
+  --surface-deep:     #050810;   /* Web bg navy — cinematic */
+  --surface-elevated: #080c1a;   /* Cards, panels */
+  --surface-subtle:   #0f1a35;   /* Borders / dividers on dark */
+  --surface-black:    #0A0A0A;   /* Social media bg (IG, Reels) */
+
+  /* ----- BRAND COLORS ----- */
+  --brand-primary: #1e40af;      /* Main brand blue — CTAs, headlines accent */
+  --brand-accent:  #3b82f6;      /* Hover, blue half of split treatment */
+  --accent-lime:   #CCFF00;      /* Declassification ONLY — max 1 per screen */
+
+  /* ----- TEXT ----- */
+  --text-primary:   #FFFFFF;
+  --text-secondary: rgba(255,255,255,0.65);
+  --text-tertiary:  rgba(255,255,255,0.40);
+  --text-muted:     rgba(255,255,255,0.25);
+
+  /* ----- GRADIENTS ----- */
+  --gradient-brand:    linear-gradient(90deg,  #1e40af 0%, #3b82f6 100%);
+  --gradient-vertical: linear-gradient(180deg, #1e40af 0%, #3b82f6 100%);
+  --gradient-hero:     linear-gradient(135deg, #050810 0%, #0f1a35 100%);
+
+  /* ----- TYPE STACK ----- */
+  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
+
+  /* ----- TYPE SCALE (semantic) ----- */
+  --text-display-size: clamp(56px, 8vw, 112px);
+  --text-h1-size:      clamp(40px, 5.5vw, 72px);
+  --text-h2-size:      clamp(32px, 4vw, 48px);
+  --text-h3-size:      clamp(22px, 2.4vw, 28px);
+  --text-body-lg:      18px;
+  --text-body:         16px;
+  --text-body-sm:      13px;
+  --text-caption:      12px;
+  --text-eyebrow:      11px;
+  --text-mono:         11px;
+
+  /* ----- SPACING (8pt grid) ----- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ----- RADII ----- */
+  --radius-sm:   6px;     /* lime block, small badges */
+  --radius-md:  12px;     /* rectangular buttons, bonus boxes */
+  --radius-lg:  16px;     /* inner cards, tab containers */
+  --radius-xl:  24px;     /* outer cards, panels */
+  --radius-2xl: 28px;     /* hero feature cards */
+  --radius-full: 999px;   /* pill buttons */
+
+  /* ----- BORDERS ----- */
+  --border-default:  1px solid #0f1a35;
+  --border-subtle:   1px solid rgba(255,255,255,0.06);
+  --border-divider:  0.5px solid rgba(255,255,255,0.08);
+  --border-brand:    1px solid #1e3a8a;
+  --border-active:   1px solid #3b82f6;
+
+  /* ----- SHADOWS ----- */
+  --shadow-button: 0 4px 20px rgba(30, 64, 175, 0.4);
+  --shadow-card:   0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lime:   0 4px 24px rgba(204, 255, 0, 0.25);
+
+  /* ----- MOTION ----- */
+  --motion-fast:    200ms ease;
+  --motion-default: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-slow:    400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  background: var(--surface-deep);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   SEMANTIC TYPOGRAPHY
+   Headlines: ALWAYS Poppins Black 900. UPPERCASE, tight tracking, line 0.92–1.0
+   Body: Inter. Numbers/eyebrows: JetBrains Mono.
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, .pb {
+  font-family: var(--font-heading);
+  font-weight: 900;          /* Poppins Black 900 ONLY */
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin: 0;
+}
+
+h1 { font-size: var(--text-h1-size); line-height: 0.92; letter-spacing: -0.04em; }
+h2 { font-size: var(--text-h2-size); }
+h3 { font-size: var(--text-h3-size); letter-spacing: -0.02em; line-height: 1.0; }
+h4 { font-size: 18px; letter-spacing: -0.02em; }
+
+p  { margin: 0 0 var(--space-4); line-height: 1.6; }
+
+.text-display {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: var(--text-display-size);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary  { color: var(--text-tertiary); }
+.text-blue      { color: var(--brand-accent); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 1.5px;
+}
+
+/* Eyebrow label — signature element. ALWAYS pair with .eyebrow .dash */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-eyebrow);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--accent-lime);
+}
+
+/* ==========================================================================
+   THE DECLASSIFICATION BLOCK — brand signature.
+   Use ONLY on words of negation/exclusion/boundary:
+   NEM, NINCS, SOHA, NÉLKÜL, KIVÉVE, SENKI, SEMMI, KIZÁRÓLAG, CSAK
+   NOT, NONE, NEVER, WITHOUT, EXCEPT, NOBODY, NOTHING, EXCLUSIVELY, ONLY
+   Maximum ONE per screen.
+   ========================================================================== */
+
+.lime-declass {
+  display: inline-block;
+  background: var(--accent-lime);
+  color: var(--surface-black);
+  padding: 0 8px;
+  transform: rotate(-1.5deg);
+  font-family: var(--font-heading);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--motion-fast), box-shadow var(--motion-fast),
+              color var(--motion-fast);
+}
+.btn-primary {
+  background: var(--brand-primary);
+  color: var(--text-primary);
+}
+.btn-primary:hover {
+  background: var(--brand-accent);
+  box-shadow: var(--shadow-button);
+}
+.btn-ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  border: 0.5px solid rgba(255,255,255,0.2);
+}
+.btn-ghost:hover { color: var(--text-primary); border-color: rgba(255,255,255,0.4); }
+.btn-lime {
+  background: var(--accent-lime);
+  color: var(--surface-black);
+  font-weight: 700;
+}
+.btn-lime:hover { box-shadow: var(--shadow-lime); }
+
+/* ==========================================================================
+   CARDS
+   ========================================================================== */
+
+.card {
+  position: relative;
+  background: var(--surface-elevated);
+  border: var(--border-default);
+  border-radius: var(--radius-2xl);
+  padding: 44px 48px;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--gradient-brand);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { animation: fadeInUp var(--motion-default); }
