@@ -2,39 +2,93 @@
 
 import type { CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
 
-export function ProblemSection() {
+type Col = { num: string; title: string; body: string };
+
+const COPY: Record<
+  Version,
+  { eyebrow: string; cols: Col[] }
+> = {
+  v1: {
+    eyebrow: "A Probléma",
+    cols: [
+      {
+        num: "01",
+        title: "Az első másodperc törvénye.",
+        body: "A végtelen görgetés korát éljük. Az első másodpercben dől el minden. Ha a hook nem rántja be a nézőt, a tartalmad kuka. Mi nem azért forgatunk, hogy a logód szépen mutasson. Azért csináljuk, hogy határozottan és ellentmondást nem tűrően kisajátítsuk a piacod figyelmét.",
+      },
+      {
+        num: "02",
+        title: "Rendszer az üres nézettség felett.",
+        body: "Sokan a milliós megtekintéseknek tapsolnak, miközben a kassza üres marad. Mi a tudatosságban hiszünk. A tartalom behozza a figyelmet, a mögé felépített értékesítési stratégia pedig lezárja az eladást. Nem a hype-ot kergetjük; üzletet építünk.",
+      },
+      {
+        num: "03",
+        title: "Két piac, egy stratégia.",
+        body: "Erdélyből indulva pontosan értjük a magyar és a román piac kulturális kódjait. Anyanyelvi szinten, tudatos jelenléttel és dupla növekedési potenciállal építjük a márkádat.",
+      },
+    ],
+  },
+  v2: {
+    eyebrow: "A Valóság",
+    cols: [
+      {
+        num: "01",
+        title: "Az első másodperc törvénye",
+        body: "A végtelen görgetés korát éljük. Az első másodpercben dől el minden. Ha a hook nem rántja be a nézőt, a tartalmad kuka. Mi nem azért forgatunk, hogy a logód szépen mutasson. Azért csináljuk, hogy határozottan és ellentmondást nem tűrően kisajátítsuk a piacod figyelmét.",
+      },
+      {
+        num: "02",
+        title: "Rendszer az üres nézettség felett",
+        body: "Sokan a milliós megtekintéseknek tapsolnak, miközben a kassza üres marad. Mi a tudatosságban hiszünk. A tartalom behozza a figyelmet, a mögé felépített értékesítési stratégia pedig lezárja az eladást. Nem a hype-ot kergetjük; üzletet építünk.",
+      },
+      {
+        num: "03",
+        title: "Két piac, egy stratégia",
+        body: "Erdélyből indulva pontosan értjük a magyar és a román piac kulturális kódjait. Anyanyelvi szinten, tudatos jelenléttel és dupla növekedési potenciállal építjük a márkádat.",
+      },
+    ],
+  },
+};
+
+export function ProblemSection({ version = "v1" }: { version?: Version }) {
+  const c = COPY[version];
   const ref = useReveal<HTMLDivElement>();
   return (
     <section className="section" style={{ background: "var(--surface-deep)" }}>
       <div ref={ref} className="container reveal">
         <div className="eyebrow">
           <span className="dash"></span>
-          <span className="label">A Probléma</span>
+          <span className="label">{c.eyebrow}</span>
         </div>
-        <h2 className="pb" style={styles.h2}>
-          A felszerelés <span className="lime-declass">nem</span> számít.
-          <br />
-          <span style={{ color: "var(--brand-accent)" }}>
-            A stratégia igen.
-          </span>
-        </h2>
+        {version === "v1" ? (
+          <h2 className="pb" style={styles.h2v2}>
+            A <span className="lime-declass">figyelem</span> a legdrágább valuta.
+            <br />
+            <span style={{ color: "var(--brand-accent)" }}>
+              De mit érsz vele, ha nincs mögötte stratégia?
+            </span>
+          </h2>
+        ) : (
+          <h2 className="pb" style={styles.h2v2}>
+            A figyelem a legdrágább valuta.
+            <br />
+            <span style={{ color: "var(--brand-accent)" }}>
+              De mit érsz vele, ha{" "}
+              <span className="lime-declass">nincs</span> mögötte stratégia?
+            </span>
+          </h2>
+        )}
         <div className="problem-grid">
-          <ProblemCol
-            num="01"
-            title="A scrollozás brutális"
-            body="Az első 1.5 másodpercben dől el minden. Ha a hook nem áll meg a hüvelykujj alatt, a videód nem létezik. Mi a hookkal kezdjük, nem a logóval."
-          />
-          <ProblemCol
-            num="02"
-            title="A számok nem hazudnak"
-            body="Senki sem azért fizet, hogy szép legyen. Azért fizet, mert működik. Mi a CTR-t és a ROAS-t mutatjuk, nem a B-rollt és a kameramozgást."
-          />
-          <ProblemCol
-            num="03"
-            title="A rendszer nyer"
-            body="Egy vírusos videó szerencse. Százhúsz heti megjelenés rendszer. Mi a rendszert építjük, nem a szerencsét — és kipróbált keretek között dolgozunk."
-          />
+          {c.cols.map((col) => (
+            <ProblemCol
+              key={col.num}
+              num={col.num}
+              title={col.title}
+              body={col.body}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -70,6 +124,12 @@ function ProblemCol({
 
 const styles: Record<string, CSSProperties> = {
   h2: { fontSize: "clamp(40px, 5vw, 72px)", marginBottom: 64, maxWidth: 900 },
+  h2v2: {
+    fontSize: "clamp(34px, 4.5vw, 60px)",
+    marginBottom: 64,
+    maxWidth: 980,
+    lineHeight: 1.05,
+  },
   col: { padding: "32px 0", borderTop: "1px solid var(--surface-subtle)" },
   colTitle: { fontSize: 24, marginBottom: 14, lineHeight: 1.05 },
   colBody: { fontSize: 15, lineHeight: 1.6, color: "var(--text-secondary)" },

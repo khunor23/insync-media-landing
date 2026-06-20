@@ -2,40 +2,73 @@
 
 import type { CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
 
-export function Qualification() {
+const COPY = {
+  v1: {
+    eyebrow: "Kvalifikáció · Nyers őszinteség",
+    yes: [
+      "Határozott, proaktív partnereket keresel.",
+      "Megérted, hogy ez egy közös munka, és hajlandó vagy te is beletenni a 100%-ot.",
+      "Érted, hogy a modern marketing a figyelemről és az okos rendszerekről szól.",
+      "A marketingre befektetésként tekintesz, és képes vagy hosszú távú, tudatos rendszerben gondolkodni.",
+    ],
+    no: [
+      "Olcsó félmegoldásokat keresel, amikkel el lehet maszatolni a piacon ahelyett, hogy dominálnád.",
+      "Azt hiszed, hogy a marketinggel egy csettintésre pénzesőt lehet varázsolni munka nélkül.",
+      "Ragaszkodsz a merev, elavult vállalati kommunikációhoz.",
+      "Mindent mikromenedzselni akarsz ahelyett, hogy hagynád a rendszert működni.",
+    ],
+  },
+  v2: {
+    eyebrow: "Kvalifikáció · A szűrő",
+    yes: [
+      "Számokat akarsz, nem dicséretet.",
+      "Hosszú távú együttműködésre nyitott vagy.",
+      "A magyar piacon akarsz növekedni.",
+      "A márkádat ügynek tekinted, nem mellékprojektnek.",
+      "Hajlandó vagy stratégiát követni.",
+    ],
+    no: [
+      'A "legolcsóbb csomagot" keresed.',
+      "Egy hónap alatt vírusos akarsz lenni.",
+      "A megjelenés fontosabb mint az üzenet.",
+      "Nem akarsz beleszólni a stratégiába.",
+      "A kontrollt mindenáron magadnál tartod.",
+    ],
+  },
+};
+
+export function Qualification({ version = "v1" }: { version?: Version }) {
+  const c = COPY[version];
   const ref = useReveal<HTMLDivElement>();
-  const yes = [
-    "Számokat akarsz, nem dicséretet.",
-    "Hosszú távú együttműködésre nyitott vagy.",
-    "A magyar vagy román piacon növekszel.",
-    "A márkádat ügynek tekinted, nem mellékprojektnek.",
-    "Hajlandó vagy stratégiát követni.",
-  ];
-  const no = [
-    'A "legolcsóbb csomagot" keresed.',
-    "Egy hónap alatt vírusos akarsz lenni.",
-    "Cinematic stúdió-minőséget vársz.",
-    "Nem akarsz beleszólni a stratégiába.",
-    "A kontrollt mindenáron magadnál tartod.",
-  ];
+  const yes = c.yes;
+  const no = c.no;
   return (
     <section className="section" style={{ background: "var(--surface-deep)" }}>
       <div className="container" ref={ref}>
         <div className="eyebrow">
           <span className="dash"></span>
-          <span className="label">
-            Kvalifikáció · Win-Win Vagy Nincs Deal
-          </span>
+          <span className="label">{c.eyebrow}</span>
         </div>
-        <h2 className="pb" style={styles.h2}>
-          <span className="lime-declass">Nem</span> mindenkinek
-          <br />
-          vagyunk.{" "}
-          <span style={{ color: "var(--brand-accent)" }}>
-            Csak a komolyaknak.
-          </span>
-        </h2>
+        {version === "v1" ? (
+          <h2 className="pb" style={styles.h2}>
+            <span className="lime-declass">Nem</span> vagyunk valók
+            <br />
+            <span style={{ color: "var(--brand-accent)" }}>
+              mindenkinek.
+            </span>
+          </h2>
+        ) : (
+          <h2 className="pb" style={styles.h2}>
+            <span className="lime-declass">Nem</span> mindenkinek
+            <br />
+            vagyunk.{" "}
+            <span style={{ color: "var(--brand-accent)" }}>
+              Csak a komolyaknak.
+            </span>
+          </h2>
+        )}
         <div className="q-grid">
           <QCol variant="for" title="Ez Neked Van" items={yes} />
           <QCol variant="not" title="Ez Nem Neked Van" items={no} />

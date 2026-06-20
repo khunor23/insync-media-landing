@@ -2,7 +2,9 @@
 
 import { useState, type CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
 
+type Metric = { n: string; l: string; lime?: boolean };
 type Service = {
   id: string;
   tag: string;
@@ -10,10 +12,76 @@ type Service = {
   short: string;
   body: string;
   bullets: string[];
-  metric: { n: string; l: string; lime?: boolean };
+  metric: Metric | null;
 };
 
-const SERVICES: Service[] = [
+type ServicesCopy = {
+  eyebrow: string;
+  intro: string;
+  services: Service[];
+  footer: { t: string; d: string }[];
+};
+
+const SERVICES_V1: Service[] = [
+  {
+    id: "01",
+    tag: "SHORTFORM",
+    title: "Teljes Short-Form Tartalomgyártás",
+    short: "TikTok / Reels / FB Reels — stratégia + gyártás + mérés.",
+    body: 'A short-form a figyelem megszerzésének csúcsa. Ha még mindig abban hiszel, hogy heti két szépen beállított fotó vagy egy unalmas céges imázsvideó elég a social médiában, a konkurenciád épp most viszi el a piacodat a TikTokon. A short-form a figyelem megszerzésének csúcsa. Mi nem vaktában gyártjuk a "tartalmat", abban bízva, hogy valami majd csak betalál. Tűpontosan megtervezett hookokkal, dinamikus vágással és adatvezérelt stratégiával állítjuk meg a görgetést. Mindent egyben kezelünk: a scriptírástól a forgatáson át egészen a publikálásig. Nem a hiú lájkvadászat a célunk, hanem a dominancia. Azt akarjuk, hogy ha a vásárlód kinyitja az appot, a te márkád jöjjön vele szembe.',
+    bullets: [
+      "Havi 12—16 short videó/forgatás",
+      "Hook-tesztelés",
+      "Te leszel a piacod viszonyítási alapja",
+      "Teljes menedzsment",
+    ],
+    metric: { n: "3.2M", l: "TOP CASE / 90 NAP" },
+  },
+  {
+    id: "02",
+    tag: "PERFORMANCE",
+    title: "Hirdetéskezelés",
+    short: "Meta · TikTok · Google. Figyelem, ami pénzt tesz az asztalra.",
+    body: "Az ütős organikus short-form videó behozza a figyelmet és felépíti a márkádat. De ha skálázni akarod a bevételed, és emellett még mindig csak a statikus Facebook-posztoktól várod a csodát, le fogsz maradni. A verseny a tudatos fizetett rendszerekben dől el. Mi kőkemény értékesítési tölcséreket (funnel) építünk. A Meta és TikTok Ads segítségével impulzust és vágyat generálunk — megelőzzük a keresletet, mielőtt a vevő egyáltalán tudná, hogy szüksége van rád. Amikor pedig már konkrét megoldást keres (Google), ott vagyunk az első helyeken, hogy kíméletlenül lezárjuk az eladást. Nem tippelünk: adatok és piacelemzés alapján pontosan tudjuk, kinek, mit és mikor kell kommunikálni.",
+    bullets: [
+      "Adatvezérelt alapok: piac-, versenytárs- és perszóna-elemzés",
+      "Tölcsér-stratégia: más üzenet a hideg és a vásárlásra kész leadnek",
+      "Meta & TikTok: Vágy- és keresletgenerálás (Demand Gen)",
+      "Google Ads: A legerősebb vásárlási szándék kíméletlen lezárása",
+    ],
+    metric: null,
+  },
+  {
+    id: "03",
+    tag: "WEB",
+    title: "Weboldal & Landing Page",
+    short: "A 0–24-es értékesítőd. Felesleges fejlesztési költségek nélkül.",
+    body: "A megszerzett figyelem kárba vész, ha rossz helyre érkezik a látogató. Csinálhatunk akármilyen jó videót, ha a linked egy béna oldalra visz, a vevő azonnal lepattan. Letisztult landing oldalakat építünk modern AI rendszerekkel. Mi a matek? Kapsz egy high-end vizuális élményt és egy egyoldalas konverziós gépezetet anélkül, hogy hónapokat várnál, vagy milliókat fizetnél egy fejlesztőnek. Itt egyetlen cél van: hogy a görgetőből vásárló legyen. Ráadásul megfizethető áron.",
+    bullets: [
+      "Egyedi, high-end dizájn felesleges sablonok nélkül, AI sebességgel",
+      "Tűpontos, egyoldalas értékesítési tölcsérek",
+      "Integrált analitika (GA4, Meta Pixel)",
+      "A/B teszt-ready landing oldalak",
+    ],
+    metric: null,
+  },
+  {
+    id: "04",
+    tag: "BRAND FILM",
+    title: "Reklámvideó & Brand Film",
+    short: "Amikor a márka megköveteli a vizuális dominanciát.",
+    body: "Ha valahol tényleg oda kell tenni a prémium vizualitást, ott megcsináljuk. Hosszabb formátum, ami nem csak a figyelmet kapja el, de bebetonozza a bizalmat. Egyetlen koncepció, több platformra optimalizálva.",
+    bullets: [
+      "Célirányos forgatókönyv és képi világ",
+      "Profi stáb, letisztult gyártás",
+      "Platformokra optimalizált mutációk",
+      "B-roll bázis a jövőbeli hirdetésekhez",
+    ],
+    metric: null,
+  },
+];
+
+const SERVICES_V2: Service[] = [
   {
     id: "01",
     tag: "SHORTFORM",
@@ -71,10 +139,62 @@ const SERVICES: Service[] = [
   },
 ];
 
-export function Services() {
+const COPY: Record<Version, ServicesCopy> = {
+  v1: {
+    eyebrow: "Mivel foglalkozunk? · Szolgáltatások",
+    intro:
+      "A gyökerünk a short-form tartalomgyártás és stratégia – ott szerezzük meg a piacod figyelmét. De a figyelemből önmagában nem lesz bevétel. Ezért építettük be a rendszerünkbe a hirdetéskezelést és a konverziós weboldalakat is. Nem árulunk ezerféle ügynökségi szolgáltatást, csak egy gépezetet, ami az első másodperctől a vásárlásig mindent lefed.",
+    services: SERVICES_V1,
+    footer: [
+      {
+        t: "EGYEDI ÁRAJÁNLAT",
+        d: "Nincs sablonár. A rendszert a te piacodra szabjuk.",
+      },
+      {
+        t: "MIN. 3 HÓ",
+        d: "Az igazi rendszerépítéshez idő kell. Havi elszámolás.",
+      },
+      {
+        t: "HU ↔ RO",
+        d: "Két piac, egy csapat. Kulturális kódok anyanyelvi szinten.",
+      },
+      {
+        t: "WIN-WIN",
+        d: "Korrekt üzlet, vagy nincs deal. Nincs mellébeszélés.",
+      },
+    ],
+  },
+  v2: {
+    eyebrow: "Mit Csinálunk · Szolgáltatások",
+    intro:
+      'Nem szétdarabolt szolgáltatáslista — hanem egy gondolkodás, négy aspektusban. A márkád nem akkor nő, ha "van valahol egy TikTok és egy Meta hirdetés is". Akkor nő, ha minden ugyanannak a stratégiának a kezei.',
+    services: SERVICES_V2,
+    footer: [
+      {
+        t: "EGYEDI ÁRAJÁNLAT",
+        d: "Discovery hívás után. Nincs sablonár — mert nincs sablonpiac sem.",
+      },
+      {
+        t: "MIN. 3 HÓ",
+        d: "Rendszer csak hosszú távon mérhető. Havi elszámolás.",
+      },
+      {
+        t: "HU ↔ RO",
+        d: "Mindkét piac, egy ügynökség. Anyanyelvi szinten, kulturális kódokkal.",
+      },
+      {
+        t: "WIN-WIN",
+        d: "Vagy nincs deal. Ha nem illünk össze, megmondjuk.",
+      },
+    ],
+  },
+};
+
+export function Services({ version = "v1" }: { version?: Version }) {
+  const c = COPY[version];
   const ref = useReveal<HTMLDivElement>();
   const [active, setActive] = useState(0);
-  const cur = SERVICES[active];
+  const cur = c.services[active];
 
   return (
     <section
@@ -87,27 +207,32 @@ export function Services() {
           <div>
             <div className="eyebrow">
               <span className="dash"></span>
-              <span className="label">Mit Csinálunk · Szolgáltatások</span>
+              <span className="label">{c.eyebrow}</span>
             </div>
-            <h2 className="pb" style={styles.h2}>
-              Egy rendszer.
-              <br />
-              <span style={{ color: "var(--brand-accent)" }}>
-                Négy fegyver.
-              </span>
-            </h2>
+            {version === "v1" ? (
+              <h2 className="pb" style={styles.h2}>
+                A figyelemtől a
+                <br />
+                <span style={{ color: "var(--brand-accent)" }}>
+                  konverzióig.
+                </span>
+              </h2>
+            ) : (
+              <h2 className="pb" style={styles.h2}>
+                Egy rendszer.
+                <br />
+                <span style={{ color: "var(--brand-accent)" }}>
+                  Négy fegyver.
+                </span>
+              </h2>
+            )}
           </div>
-          <p style={styles.intro}>
-            Nem szétdarabolt szolgáltatáslista — hanem egy gondolkodás, négy
-            aspektusban. A márkád nem akkor nő, ha &quot;van valahol egy TikTok
-            és egy Meta hirdetés is&quot;. Akkor nő, ha minden ugyanannak a
-            stratégiának a kezei.
-          </p>
+          <p style={styles.intro}>{c.intro}</p>
         </div>
 
         <div className="sv-split">
           <div style={styles.list}>
-            {SERVICES.map((s, i) => (
+            {c.services.map((s, i) => (
               <button
                 key={s.id}
                 onClick={() => setActive(i)}
@@ -184,7 +309,7 @@ export function Services() {
                     letterSpacing: 2.5,
                   }}
                 >
-                  {cur.tag} · {cur.id} / 04
+                  {cur.tag} · {cur.id} / 0{c.services.length}
                 </span>
                 <span style={styles.kbdHint}>← →</span>
               </div>
@@ -217,19 +342,23 @@ export function Services() {
               </ul>
 
               <div style={styles.metricRow}>
-                <div>
-                  <div
-                    className={
-                      cur.metric.lime ? "stat-hero lime" : "stat-hero"
-                    }
-                    style={{ fontSize: "clamp(40px, 4.5vw, 56px)" }}
-                  >
-                    {cur.metric.n}
+                {cur.metric ? (
+                  <div>
+                    <div
+                      className={
+                        cur.metric.lime ? "stat-hero lime" : "stat-hero"
+                      }
+                      style={{ fontSize: "clamp(40px, 4.5vw, 56px)" }}
+                    >
+                      {cur.metric.n}
+                    </div>
+                    <div className="stat-label" style={{ marginTop: 6 }}>
+                      {cur.metric.l}
+                    </div>
                   </div>
-                  <div className="stat-label" style={{ marginTop: 6 }}>
-                    {cur.metric.l}
-                  </div>
-                </div>
+                ) : (
+                  <div />
+                )}
                 <a href="#kapcsolat" className="btn btn-primary">
                   Beszéljünk →
                 </a>
@@ -239,24 +368,7 @@ export function Services() {
         </div>
 
         <div className="sv-footer-band">
-          {[
-            {
-              t: "EGYEDI ÁRAJÁNLAT",
-              d: "Discovery hívás után. Nincs sablonár — mert nincs sablonpiac sem.",
-            },
-            {
-              t: "MIN. 3 HÓ",
-              d: "Rendszer csak hosszú távon mérhető. Havi elszámolás.",
-            },
-            {
-              t: "HU ↔ RO",
-              d: "Mindkét piac, egy ügynökség. Anyanyelvi szinten, kulturális kódokkal.",
-            },
-            {
-              t: "WIN-WIN",
-              d: "Vagy nincs deal. Ha nem illünk össze, megmondjuk.",
-            },
-          ].map((it) => (
+          {c.footer.map((it) => (
             <div key={it.t}>
               <div
                 className="mono"

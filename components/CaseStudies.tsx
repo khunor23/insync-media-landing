@@ -2,6 +2,12 @@
 
 import { useState, type CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
+
+const SALENTO_BULLET_3 = {
+  v1: "Helyi mikro-influencer barter rendszer (win-win)",
+  v2: "Helyi mikro-influencer együttműködések, mérhető terjedés",
+};
 
 type CaseStat = { n: string; l: string; lime?: boolean };
 type CaseData = {
@@ -84,10 +90,19 @@ const CASES: CaseData[] = [
   },
 ];
 
-export function CaseStudies() {
+export function CaseStudies({ version = "v1" }: { version?: Version }) {
   const [active, setActive] = useState(0);
   const ref = useReveal<HTMLDivElement>();
-  const c = CASES[active];
+  const base = CASES[active];
+  const c =
+    base.id === "salento"
+      ? {
+          ...base,
+          bullets: base.bullets.map((b, i) =>
+            i === 2 ? SALENTO_BULLET_3[version] : b,
+          ),
+        }
+      : base;
   return (
     <section
       id="munkak"

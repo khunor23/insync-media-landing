@@ -2,8 +2,14 @@
 
 import type { CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
 
-export function QuoteSection() {
+const QUOTE = {
+  v1: "A szép videó nem fizeti ki a számlákat. Mi nem a hype-ot kergetjük, hanem egy objektív, fókuszált rendszert építünk, ami kisajátítja a piacod figyelmét, és vásárlót csinál a nézőből.",
+  v2: "A piacod minden nap választ — vagy téged, vagy a következőt. Mi a stratégiát írjuk, ami eldönti, melyiket.",
+};
+
+export function QuoteSection({ version = "v1" }: { version?: Version }) {
   const ref = useReveal<HTMLDivElement>();
   return (
     <section
@@ -14,10 +20,7 @@ export function QuoteSection() {
         <div className="card gradient-strip qs-card">
           <div>
             <div style={styles.mark}>&ldquo;</div>
-            <p className="qs-body">
-              Egy csere akkor korrekt, ha legalább tisztességes vagy bőséges.
-              Win-win, vagy nincs deal.
-            </p>
+            <p className="qs-body">{QUOTE[version]}</p>
             <div style={styles.auth}>
               <div style={styles.av}>HK</div>
               <div>

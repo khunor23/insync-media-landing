@@ -2,8 +2,51 @@
 
 import { useState, type CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
 
-const FAQS = [
+type Faq = { q: string; a: string };
+type FaqCopy = {
+  eyebrow: string;
+  intro: string;
+  faqs: Faq[];
+};
+
+const FAQS_V1: Faq[] = [
+  {
+    q: "Mennyi idő alatt látok eredményt?",
+    a: "Egy új stratégia elindítása intenzív. Az első hetek csakis kalibrációról szólnak. Stabil nézőbázist és domináns jelenlétet 60–90 nap alatt építünk fel. Aki egy hónap alatt csodát ígér, az hazudik.",
+  },
+  {
+    q: "Jelen vagytok a Romániai piacon is?",
+    a: "Erdélyi alapokkal kezdtük, ezért pontosan értjük mind a magyar, mind a román piac kulturális kódjait. A short-form videóknál nem elég a puszta fordítás — egy rossz szó vagy természetellenes kifejezés a hookban, és a néző azonnal továbbgörget. Mindkét nyelvet anyanyelvi szinten toljuk, így egyetlen csapattal, egyetlen letisztult stratégiával nyitjuk meg neked a román piacot is. Dupla növekedési potenciál, felesleges ügynökségi körök nélkül.",
+  },
+  {
+    q: "Mi van, ha nem akarok a kamera elé állni?",
+    a: "Természetesen. Sok ügyfelünk dönt úgy, hogy az arcát nem, csak a vízióját adja a márkához. Kiterjedt kapcsolatrendszerünkön keresztül felkészült tartalomgyártókat vonunk be a projektekbe, hogy a vizuális kommunikációd profi és kompromisszummentes legyen. Ráadásul nem minden márkának kell influenszerkednie. Rengeteg esztétikus, prémium formátum létezik (faceless tartalmak, termékfókusz), ami arc nélkül is brutálisan jól köti le a figyelmet.",
+  },
+  {
+    q: "Milyen gyorsan kapom meg a kész videókat?",
+    a: "Gyorsak vagyunk, ha ég a ház, de a jó tartalomhoz rendszer kell. Csináltunk már nulláról kész videót másnapra, de általában az elején belőjük az ütemtervet. Ha rábólintasz, akár egy héten belül.",
+  },
+  {
+    q: "Hagytok beleszólni a stratégiába?",
+    a: "Naná. A te céged, a te piacod. Ez egy közös munka. Mi viszont nem bólogatni vagyunk itt: ha valami szakmailag rossz ötlet, azt kerek perec meg fogjuk mondani.",
+  },
+  {
+    q: "Mi van, ha nem vagyok elégedett?",
+    a: "Az első hónap után, ha úgy érzed, nem illünk össze, kiléphetsz büntetés nélkül. Win-win, vagy nincs deal. Nem tartunk benn senkit egy papírral.",
+  },
+  {
+    q: "Dolgoztok angol piacon is?",
+    a: "Igen. Bár a fókuszunk Magyarországon és a régióban van, a munkánknak nem szabnak gátat a földrajzi határok sem. Ha igény van rá, az angol nyelvű piacon is kíméletlenül hozzuk ugyanazt a prémium minőséget és figyelmet. A stratégia és a rendszer nyelvtől függetlenül működik — az eredményeket ott is letesszük az asztalra.",
+  },
+  {
+    q: "Mennyibe kerül a közös munka? / Mennyi az annyi?",
+    a: "Az árazásunk 100%-ban egyedi. A kampány mérete, a videók száma és a hirdetési stratégia határozza meg a végösszeget. Felmérjük az igényeid, és adunk egy pontos, rád szabott ajánlatot.",
+  },
+];
+
+const FAQS_V2: Faq[] = [
   {
     q: "Mennyi idő alatt látok eredményt?",
     a: "Az első mérhető elmozdulás (CTR, hook completion rate) 2—3 hét. Komoly követőszám- és bevételhatás 60—90 nap. Aki egy hónap alatt vírusost ígér, hazudik vagy nincs rendszere.",
@@ -38,7 +81,21 @@ const FAQS = [
   },
 ];
 
-export function FAQ() {
+const COPY: Record<Version, FaqCopy> = {
+  v1: {
+    eyebrow: "ÖNTSÜNK TISZTA VIZET A POHÁRBA",
+    intro: "Ha nincs benne a válasz, írj.",
+    faqs: FAQS_V1,
+  },
+  v2: {
+    eyebrow: "Gyakran Ismételt Kérdések",
+    intro: "Ha nincs benne a válasz, írj.",
+    faqs: FAQS_V2,
+  },
+};
+
+export function FAQ({ version = "v1" }: { version?: Version }) {
+  const c = COPY[version];
   const [open, setOpen] = useState(0);
   const ref = useReveal<HTMLDivElement>();
   return (
@@ -47,15 +104,25 @@ export function FAQ() {
         <div className="faq-left">
           <div className="eyebrow">
             <span className="dash"></span>
-            <span className="label">Gyakran Ismételt Kérdések</span>
+            <span className="label">{c.eyebrow}</span>
           </div>
-          <h2 className="pb" style={styles.h2}>
-            Bármi,
-            <br />
-            ami <span style={{ color: "var(--brand-accent)" }}>fáj.</span>
-          </h2>
+          {version === "v1" ? (
+            <h2 className="pb" style={styles.h2}>
+              Kérdések, amiket
+              <br />
+              <span style={{ color: "var(--brand-accent)" }}>
+                úgyis fel fogsz tenni.
+              </span>
+            </h2>
+          ) : (
+            <h2 className="pb" style={styles.h2}>
+              Bármi,
+              <br />
+              ami <span style={{ color: "var(--brand-accent)" }}>fáj.</span>
+            </h2>
+          )}
           <p style={styles.intro}>
-            Ha nincs benne a válasz, írj.{" "}
+            {c.intro}{" "}
             <a
               href="mailto:info@insyncmedia.eu"
               style={{
@@ -70,7 +137,7 @@ export function FAQ() {
           </p>
         </div>
         <div>
-          {FAQS.map((f, i) => (
+          {c.faqs.map((f, i) => (
             <div
               key={i}
               className={"faq-item" + (open === i ? " open" : "")}

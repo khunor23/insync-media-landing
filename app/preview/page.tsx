@@ -2,8 +2,6 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { ProblemSection } from "@/components/ProblemSection";
-import { CaseStudies } from "@/components/CaseStudies";
-import { KetSrac } from "@/components/KetSrac";
 import { Process } from "@/components/Process";
 import { Qualification } from "@/components/Qualification";
 import { Services } from "@/components/Services";
@@ -17,21 +15,19 @@ export default function Home() {
     <>
       <Nav />
       <main>
-        <Hero />
-        <Marquee />
-        <ProblemSection />
-        <CaseStudies />
-        <Marquee />
-        <KetSrac />
-        <Process />
-        <Qualification />
-        <Services />
-        <QuoteSection />
-        <MobileShowcase />
-        <FAQ />
-        <FinalCTA />
+        <Hero version="v1" />
+        <Marquee version="v1" />
+        <ProblemSection version="v1" />
+        <Marquee version="v1" />
+        <Process version="v1" />
+        <Qualification version="v1" />
+        <Services version="v1" />
+        <QuoteSection version="v1" />
+        <MobileShowcase version="v1" />
+        <FAQ version="v1" />
+        <FinalCTA version="v1" />
       </main>
-      <Footer />
+      <Footer version="v1" />
     </>
   );
 }

@@ -2,6 +2,28 @@
 
 import type { CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
+
+const COPY = {
+  v1: {
+    eyebrow: "Két Srác · Két Tulajdonos",
+    lede1:
+      "Nincs ügynökségi színjáték, nincs felfújt csapat. Mi vagyunk azok, akikkel beszélsz, és mi vagyunk azok, akik felügyelik a munkát — ha kell, el is végezzük.",
+    lede2:
+      "Két nyelv, két piac, egy rendszer. Mi vagyunk a kapu a magyar és román piac között — magyarul gondolkodunk, románul is működünk.",
+    metaLabel: "PIACOK",
+    metaValue: "HU ↔ RO",
+  },
+  v2: {
+    eyebrow: "Az InSYNC Erő",
+    lede1:
+      "Az InSYNC egy kőkeményen fókuszált csapat. Rendszert és letisztultságot viszünk a céged kommunikációs káoszába — sallang és üres ígéretek nélkül.",
+    lede2:
+      "Objektíven elemezzük a piacodat, majd határozott, nyers erővel és precizitással csapunk le a lehetőségekre. Proaktív partnerek vagyunk: nem várunk az utasításra. Látjuk a pályát, összerakjuk a stratégiát, és kíméletlenül végigvisszük.",
+    metaLabel: "PIACOK",
+    metaValue: "HU ↔ RO",
+  },
+};
 
 function PortraitGlyph({ initials, alt }: { initials: string; alt: string }) {
   return (
@@ -62,7 +84,8 @@ function PortraitGlyph({ initials, alt }: { initials: string; alt: string }) {
   );
 }
 
-export function KetSrac() {
+export function KetSrac({ version = "v1" }: { version?: Version }) {
+  const c = COPY[version];
   const ref = useReveal<HTMLDivElement>();
   return (
     <section
@@ -94,23 +117,26 @@ export function KetSrac() {
               className="dash"
               style={{ background: "var(--accent-lime)" }}
             ></span>
-            <span className="label">Két Srác · Két Tulajdonos</span>
+            <span className="label">{c.eyebrow}</span>
           </div>
-          <h2 className="pb" style={styles.h2}>
-            Hunor
-            <br />
-            &amp;{" "}
-            <span style={{ color: "var(--accent-lime)" }}>Tamás.</span>
-          </h2>
-          <p style={styles.lede}>
-            Nincs ügynökségi színjáték, nincs felfújt csapat. Mi vagyunk azok,
-            akikkel beszélsz, és mi vagyunk azok, akik felügyelik a munkát — ha
-            kell, el is végezzük.
-          </p>
-          <p style={styles.lede}>
-            Két nyelv, két piac, egy rendszer. Mi vagyunk a kapu a magyar és
-            román piac között — magyarul gondolkodunk, románul is működünk.
-          </p>
+          {version === "v1" ? (
+            <h2 className="pb" style={styles.h2}>
+              Hunor
+              <br />
+              &amp;{" "}
+              <span style={{ color: "var(--accent-lime)" }}>Tamás.</span>
+            </h2>
+          ) : (
+            <h2 className="pb" style={styles.h2}>
+              Stratégia.
+              <br />
+              Rendszer.
+              <br />
+              <span style={{ color: "var(--accent-lime)" }}>Tudatosság.</span>
+            </h2>
+          )}
+          <p style={styles.lede}>{c.lede1}</p>
+          <p style={styles.lede}>{c.lede2}</p>
           <div style={styles.metaRow}>
             <div>
               <div
@@ -121,10 +147,10 @@ export function KetSrac() {
                   letterSpacing: 2,
                 }}
               >
-                PIACOK
+                {c.metaLabel}
               </div>
               <div style={{ color: "#fff", fontSize: 14, marginTop: 6 }}>
-                HU ↔ RO
+                {c.metaValue}
               </div>
             </div>
             <div>

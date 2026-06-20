@@ -4,8 +4,34 @@ import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { useReveal } from "@/hooks/useReveal";
 import { TerrainBackground } from "./TerrainBackground";
+import type { Version } from "./Hero";
 
-export function FinalCTA() {
+const FINAL_CTA_COPY = {
+  v1: {
+    eyebrow: "Lássunk munkához",
+    lede: "A figyelem a legdrágább valuta, ne pazaroljuk. Kérj egy ingyenes 15 perces hívást, ahol mellébeszélés nélkül megnézzük, mit hozhatunk ki a márkádból. Ha nem tudunk segíteni, megmondjuk. Ha igen, átvesszük az irányítást.",
+  },
+  v2: {
+    eyebrow: "Itt Kezdődik",
+    lede: "15 perc. Te beszélsz, mi figyelünk. Ha nem illünk össze, megmondjuk. Ha igen — építünk valamit, ami működik.",
+  },
+};
+
+const FOOTER_COPY = {
+  v1: {
+    taglineLine1: "Figyelem, ami pénzt hoz",
+    taglineLine2: "KÉT PIAC, EGY CSAPAT · HU ↔ RO · 2023 ÓTA",
+    disclaimer: "NINCS SPAM. CSAK ÉRTÉK ÉS RENDSZER.",
+  },
+  v2: {
+    taglineLine1: "STRATÉGIA · SZÁMOK · RENDSZER",
+    taglineLine2: "KAPU A HU ↔ RO PIAC KÖZÖTT · 2023 ÓTA",
+    disclaimer: "NINCS SPAM. CSAK SZÁMOK ÉS RENDSZER.",
+  },
+};
+
+export function FinalCTA({ version = "v1" }: { version?: Version }) {
+  const c = FINAL_CTA_COPY[version];
   const ref = useReveal<HTMLDivElement>();
   return (
     <section
@@ -28,17 +54,14 @@ export function FinalCTA() {
       >
         <div className="eyebrow center">
           <span className="dash"></span>
-          <span className="label">Itt Kezdődik</span>
+          <span className="label">{c.eyebrow}</span>
         </div>
         <h2 className="pb" style={styles.h2}>
           Beszéljünk a
           <br />
           <span style={{ color: "var(--brand-accent)" }}>márkádról.</span>
         </h2>
-        <p style={styles.lede}>
-          15 perc. Te beszélsz, mi figyelünk. Ha nem illünk össze, megmondjuk.
-          Ha igen — építünk valamit, ami működik.
-        </p>
+        <p style={styles.lede}>{c.lede}</p>
         <div style={styles.ctas}>
           <a
             href="https://calendly.com/insyncmedia/discovery"
@@ -104,7 +127,8 @@ export function FinalCTA() {
   );
 }
 
-export function Footer() {
+export function Footer({ version = "v1" }: { version?: Version }) {
+  const c = FOOTER_COPY[version];
   const [email, setEmail] = useState("");
   const [sub, setSub] = useState(false);
   return (
@@ -127,9 +151,9 @@ export function Footer() {
                 lineHeight: 1.7,
               }}
             >
-              STRATÉGIA · SZÁMOK · RENDSZER
+              {c.taglineLine1}
               <br />
-              KAPU A HU ↔ RO PIAC KÖZÖTT · 2023 ÓTA
+              {c.taglineLine2}
             </p>
           </div>
           <div>
@@ -189,7 +213,7 @@ export function Footer() {
                 marginTop: 12,
               }}
             >
-              NINCS SPAM. CSAK SZÁMOK ÉS RENDSZER.
+              {c.disclaimer}
             </div>
           </div>
         </div>

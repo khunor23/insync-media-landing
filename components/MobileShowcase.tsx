@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import type { Version } from "./Hero";
 
 // Drop MP4 files into /public/videos/ at these paths.
 // Recommended: 720x1280 (9:16), 8-15s loop, H.264, ~1-2 Mbps, muted.
@@ -9,6 +10,19 @@ const SHOWCASE_VIDEOS = {
   tiktok: "/videos/showcase-tiktok.mp4",
   reels: "/videos/showcase-reels.mp4",
   facebook: "/videos/showcase-facebook.mp4",
+};
+
+const HEAD_COPY = {
+  v1: {
+    eyebrow: "A Hook Ereje a Gyakorlatban",
+    intro:
+      "Az emberek nem a termékedet utasítják el. Csak továbbtekerik az unalmas videódat. A láthatatlanság a legdrágább hiba. Törd meg a görgetést, vagy tűnj el a süllyesztőben.",
+  },
+  v2: {
+    eyebrow: "Görgetés-Stop · Élő Tartalom",
+    intro:
+      "A feed nem türelmes. Az első 1.2 másodperc dönt — vagy lapoznak, vagy maradnak. Ezek a hookok azok, amik megállították a görgetést, és számokat hoztak.",
+  },
 };
 
 function PostVideo({ src }: { src?: string }) {
@@ -35,8 +49,9 @@ function PostVideo({ src }: { src?: string }) {
   );
 }
 
-export function MobileShowcase() {
+export function MobileShowcase({ version = "v1" }: { version?: Version }) {
   const ref = useReveal<HTMLDivElement>();
+  const c = HEAD_COPY[version];
   return (
     <section
       className="section"
@@ -51,21 +66,29 @@ export function MobileShowcase() {
           <div>
             <div className="eyebrow">
               <span className="dash"></span>
-              <span className="label">Görgetés-Stop · Élő Tartalom</span>
+              <span className="label">{c.eyebrow}</span>
             </div>
-            <h2 className="pb" style={styles.h2}>
-              Így állítjuk meg
-              <br />
-              <span style={{ color: "var(--brand-accent)" }}>
-                A HÜVELYKUJJAD.
-              </span>
-            </h2>
+            {version === "v1" ? (
+              <h2 className="pb" style={styles.h2}>
+                Ha <span className="lime-declass">nem</span> állítod meg
+                <br />
+                a görgetést,{" "}
+                <span style={{ color: "var(--brand-accent)" }}>
+                  láthatatlan
+                </span>{" "}
+                vagy.
+              </h2>
+            ) : (
+              <h2 className="pb" style={styles.h2}>
+                Így állítjuk meg
+                <br />
+                <span style={{ color: "var(--brand-accent)" }}>
+                  A HÜVELYKUJJAD.
+                </span>
+              </h2>
+            )}
           </div>
-          <p style={styles.intro}>
-            A feed nem türelmes. Az első 1.2 másodperc dönt — vagy lapoznak,
-            vagy maradnak. Ezek a hookok azok, amik megállították a görgetést,
-            és számokat hoztak.
-          </p>
+          <p style={styles.intro}>{c.intro}</p>
         </div>
 
         <div style={styles.row}>
